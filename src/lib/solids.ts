@@ -1,4 +1,4 @@
-// Az app Solids.swift képleteinek portja — az interaktív demó ugyanazt számolja.
+// Az app Solids.swift képleteinek portja — a Labor ugyanazt számolja.
 export type SolidId = "cube" | "cuboid" | "cylinder" | "pyramid" | "cone" | "sphere";
 
 export interface SolidDef {
@@ -67,5 +67,5 @@ export const SOLIDS: SolidDef[] = [
   },
 ];
 
-export const fmt = (n: number) =>
-  n.toLocaleString("hu-HU", { maximumFractionDigits: 1 });
+export const fmt = (n: number, lang: "hu" | "en" = "hu") =>
+  n.toLocaleString(lang === "hu" ? "hu-HU" : "en-US", { maximumFractionDigits: 1 });

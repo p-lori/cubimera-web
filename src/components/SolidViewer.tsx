@@ -1,8 +1,11 @@
-import { Rotate3d } from "lucide-react";
+import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { useEffect, useRef } from "react";
+import { useLang } from "../lib/i18n";
 import type { SolidId } from "../lib/solids";
+
+const EDGE = 0x0e7490;
+const FILL = 0x0e7490;
 
 /* Paraméterekből three.js geometria — ugyanaz a test, mint az appban */
 function buildGeometry(id: SolidId, vals: number[]): THREE.BufferGeometry {
@@ -14,7 +17,7 @@ function buildGeometry(id: SolidId, vals: number[]): THREE.BufferGeometry {
     case "cylinder":
       return new THREE.CylinderGeometry(vals[0], vals[0], vals[1], 48);
     case "pyramid": {
-      const g = new THREE.ConeGeometry((vals[0] / Math.SQRT2) * 1.0, vals[1], 4, 1);
+      const g = new THREE.ConeGeometry(vals[0] / Math.SQRT2, vals[1], 4, 1);
       g.rotateY(Math.PI / 4);
       return g;
     }
@@ -28,12 +31,9 @@ function buildGeometry(id: SolidId, vals: number[]): THREE.BufferGeometry {
 export default function SolidViewer({ id, vals }: { id: SolidId; vals: number[] }) {
   const mountRef = useRef<HTMLDivElement>(null);
   const stateRef = useRef<{
-    group: THREE.Group;
-    grid: THREE.GridHelper;
     rebuild: (id: SolidId, vals: number[]) => void;
   } | null>(null);
 
-  /* jelenet — egyszer épül fel */
   useEffect(() => {
     const mount = mountRef.current;
     if (!mount) return;
@@ -47,20 +47,18 @@ export default function SolidViewer({ id, vals }: { id: SolidId; vals: number[] 
     renderer.setClearColor(0x000000, 0);
     mount.appendChild(renderer.domElement);
 
-    scene.add(new THREE.AmbientLight(0xffffff, 0.7));
-    const key = new THREE.DirectionalLight(0xffffff, 1.6);
+    scene.add(new THREE.AmbientLight(0xffffff, 0.9));
+    const key = new THREE.DirectionalLight(0xffffff, 1.4);
     key.position.set(4, 6, 5);
     scene.add(key);
-    const rim = new THREE.DirectionalLight(0x22d3ee, 1.2);
-    rim.position.set(-5, -2, -4);
-    scene.add(rim);
 
     const group = new THREE.Group();
     scene.add(group);
 
-    const grid = new THREE.GridHelper(9, 18, 0x22d3ee, 0x14333a);
-    (grid.material as THREE.Material).transparent = true;
-    (grid.material as THREE.Material).opacity = 0.28;
+    const grid = new THREE.GridHelper(9, 18, 0x0e7490, 0x1a1917);
+    const gridMat = grid.material as THREE.Material;
+    gridMat.transparent = true;
+    gridMat.opacity = 0.22;
     scene.add(grid);
 
     const controls = new OrbitControls(camera, renderer.domElement);
@@ -72,7 +70,6 @@ export default function SolidViewer({ id, vals }: { id: SolidId; vals: number[] 
     controls.maxPolarAngle = Math.PI * 0.85;
     controls.autoRotate = true;
     controls.autoRotateSpeed = 1.4;
-    /* mobilon a függőleges simítás görget, a vízszintes húzás forgat */
     controls.touches.ONE = THREE.TOUCH.ROTATE;
     renderer.domElement.style.touchAction = "pan-y";
 
@@ -87,13 +84,13 @@ export default function SolidViewer({ id, vals }: { id: SolidId; vals: number[] 
     });
 
     const fillMat = new THREE.MeshStandardMaterial({
-      color: 0x0e7490,
+      color: FILL,
       transparent: true,
-      opacity: 0.28,
-      roughness: 0.35,
-      metalness: 0.15,
+      opacity: 0.16,
+      roughness: 0.6,
+      metalness: 0.05,
     });
-    const edgeMat = new THREE.LineBasicMaterial({ color: 0x22d3ee });
+    const edgeMat = new THREE.LineBasicMaterial({ color: EDGE });
 
     const rebuild = (sid: SolidId, v: number[]) => {
       while (group.children.length) {
@@ -110,14 +107,10 @@ export default function SolidViewer({ id, vals }: { id: SolidId; vals: number[] 
       bb.getCenter(center);
       geo.translate(-center.x, -center.y, -center.z);
 
-      const mesh = new THREE.Mesh(geo, fillMat);
-      group.add(mesh);
+      group.add(new THREE.Mesh(geo, fillMat));
 
-      /* gömbnél a sima élek üresek lennének — ritka drótváz megy rá */
       if (sid === "sphere") {
-        const wire = new THREE.WireframeGeometry(
-          new THREE.SphereGeometry(1, 14, 10),
-        );
+        const wire = new THREE.WireframeGeometry(new THREE.SphereGeometry(1, 14, 10));
         const s = Math.max(size.x, size.y, size.z) / 2;
         wire.scale(s, s, s);
         group.add(new THREE.LineSegments(wire, edgeMat));
@@ -125,13 +118,12 @@ export default function SolidViewer({ id, vals }: { id: SolidId; vals: number[] 
         group.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo, 25), edgeMat));
       }
 
-      /* mérettől függetlenül mindig kifér a képből */
       const maxDim = Math.max(size.x, size.y, size.z);
       group.scale.setScalar(2.4 / maxDim);
       grid.position.y = (-size.y / 2) * (2.4 / maxDim) - 0.18;
     };
 
-    stateRef.current = { group, grid, rebuild };
+    stateRef.current = { rebuild };
 
     const resize = () => {
       const w = mount.clientWidth;
@@ -170,17 +162,16 @@ export default function SolidViewer({ id, vals }: { id: SolidId; vals: number[] 
     };
   }, []);
 
-  /* paraméter- vagy testváltás → geometria csere */
   useEffect(() => {
     stateRef.current?.rebuild(id, vals);
   }, [id, vals]);
 
+  const { t } = useLang();
   return (
     <div className="relative">
       <div ref={mountRef} className="h-64 w-full cursor-grab active:cursor-grabbing md:h-72" />
-      <p className="pointer-events-none absolute bottom-2 left-1/2 flex -translate-x-1/2 items-center gap-1.5 rounded-full border border-black/10 bg-white/70 px-3 py-1 text-[11px] text-black/60 dark:border-white/10 dark:bg-black/50 dark:text-white/50 backdrop-blur">
-        <Rotate3d size={13} className="text-cyan-700 dark:text-cyan-300" />
-        húzd a forgatáshoz
+      <p className="pointer-events-none absolute bottom-2 left-1/2 flex -translate-x-1/2 items-center gap-1.5 rounded-full border border-line bg-paper/80 px-3 py-1 font-mono text-[11px] text-muted dark:border-white/15 dark:bg-black/70 dark:text-ash">
+        {t.lab.hint}
       </p>
     </div>
   );

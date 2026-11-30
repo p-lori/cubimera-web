@@ -27,12 +27,6 @@ type ViewTransitionDoc = Document & {
   startViewTransition?: (cb: () => void) => { ready: Promise<void> };
 };
 
-export function setTheme(t: Theme) {
-  if (t !== current) apply(t);
-}
-
-/* Körkörös wipe-átmenet a kattintás pontjából (View Transitions API).
-   Ahol nem támogatott, sima azonnali váltás. */
 export function toggleTheme(from?: { x: number; y: number }) {
   const next: Theme = current === "dark" ? "light" : "dark";
   const doc = document as ViewTransitionDoc;
@@ -52,7 +46,7 @@ export function toggleTheme(from?: { x: number; y: number }) {
             ],
           },
           {
-            duration: 650,
+            duration: 600,
             easing: "cubic-bezier(0.16,1,0.3,1)",
             pseudoElement: "::view-transition-new(root)",
           },
@@ -66,7 +60,6 @@ export function toggleTheme(from?: { x: number; y: number }) {
   apply(next);
 }
 
-/* Megosztott állapot: bárhány kapcsoló lehet az oldalon, mind szinkronban marad */
 export function useTheme(): {
   theme: Theme;
   toggle: (from?: { x: number; y: number }) => void;

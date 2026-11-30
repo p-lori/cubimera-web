@@ -6,16 +6,34 @@
         if (localStorage.getItem("cubimera-theme") === "light") {
           document.documentElement.classList.remove("dark");
         }
+        var lang = localStorage.getItem("cubimera-lang");
+        if (lang === "en" || lang === "hu") {
+          document.documentElement.setAttribute("lang", lang);
+        }
       } catch (e) {}
     </script>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Cubimera — fotóból térfogat. iOS app: fotózd le, szkenneld körbe, kapd meg a pontos számokat." />
+    <meta
+      name="description"
+      content="Cubimera: fotózd le a tárgyat, és megkapod a pontos térfogatát meg a méreteit. iOS-alkalmazás diákoknak és barkácsolóknak."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="hu_HU" />
+    <meta property="og:title" content="Cubimera — Fotózd le. Kapd meg a pontos térfogatot." />
+    <meta
+      property="og:description"
+      content="Pontos térfogat és méretek fotóból és körbeszkennelésből. Ellenőrzött matek, nem tipp."
+    />
+    <meta property="og:image" content="/og.png" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-    <title>Cubimera — Fotóból térfogat</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>Cubimera — Fotózd le. Kapd meg a pontos térfogatot.</title>
   </head>
   <body>
     <div id="root"></div>

@@ -1,41 +1,73 @@
-# Cubimera — Fotóból térfogat
+# Cubimera — Fotózd le. Kapd meg a pontos térfogatot.
 
-A **Cubimera** iOS-alkalmazás hivatalos landing oldala. Az app lényege egy
-mondatban: **lefotózod a tárgyat, körbeszkenneled, megkapod a térfogatát és a
-felszínét** — ellenőrzött számokkal, 11 testcsaládra.
+A **Cubimera** iOS-alkalmazás landing oldala. Az app lényege egy mondatban:
+**lefotózod a tárgyat, körbeszkenneled, és megkapod a térfogatát meg a
+méreteit** — olyan matekkal, ami szól, ha valami nem stimmel.
 
 ![React](https://img.shields.io/badge/React-19-61dafb?logo=react&logoColor=black)
 ![Vite](https://img.shields.io/badge/Vite-8-646cff?logo=vite&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-38bdf8?logo=tailwindcss&logoColor=black)
-![Three.js](https://img.shields.io/badge/Three.js-r187-black?logo=three.js&logoColor=white)
-![License](https://img.shields.io/badge/License-MIT-22d3ee)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178c6?logo=typescript&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-0e7490)
 
 ## Miről szól az oldal
 
-Sötét, blueprint-hangulatú one-pager, ami végigviszi a látogatót az app
-sztoriján: mit tud, hogyan működik, és milyen érzés használni.
+Papírhangulatú, balra zárt one-pager — két szín, egy betűcsalád, hajszálvonalak.
+Magyarul és angolul (HU/EN váltó a fejlécben), sötét móddal indul tiszta
+fekete háttérrel — de van világos mód is; a nyelv és a téma megjegyződik.
+Sorrendben:
 
-- **Hero** — „FOTÓBÓL TÉRFOGAT." óriástipó, forgó drótváz-kocka, élő
-  felismerési kártyákkal (pl. *Henger · 96% · 98,2 cm³*)
-- **Statok** — 11 testcsalád, fotó + 3D AR szken mód, 1:1-es valós méret
-- **Funkciók** — bento-kártyák: fotó mód, 3D szken, ellenőrzött számok,
-  felhős könyvtár és előzmények
-- **Így működik** — három lépés, harminc másodperc: fotózd, szkenneld körbe,
-  kapd meg a számokat
-- **Labor** — a fénypont: hat testcsalád (kocka, téglatest, henger, gúla, kúp,
-  gömb) **ténylegesen megforgatható 3D-ben**, csúszkákkal állítható méretekkel,
-  és az app valódi képleteivel számolt élő térfogattal és felszínnel
-- **Az app** — lebegő iPhone-mockup az app felületével, App Store CTA-val
-- **Hibaoldalak** — `public/error/` mappában, kódonként egy önálló oldal
-  (400, 401, 403, 404, 405, 408, 429, 500, 502, 503, 504), Cubimera-arculattal,
-  világos/sötét móddal — a dizájn része, nem utólagos toldalék
+- **Hero** — „Fotózd le. Kapd meg a pontos térfogatot." Mellette az app
+  eredményképernyője iPhone-keretben, valódi példával (henger: r = 2,5 cm,
+  m = 5 cm → V = 98,2 cm³). Az egyetlen CTA itt egy email-feliratkozó.
+- **Hogyan működik** — 3 lépés (fotó → körbeszkennelés → eredmény), mindegyik
+  mellett az app valódi képernyője vektoros iPhone-keretben.
+- **Labor** — 6 testcsalád forgatható three.js-modellel, élő térfogat- és
+  felszínszámítással (az app képleteivel).
+- **Fizika** — 3 interaktív törvényszimuláció (hajítás, inga, szabadesés)
+  valós idejű SVG-animációval.
+- **Bizonyíték** — kipróbálható ellenőrzés-demo az app valódi logikájával:
+  beállított méret vs. szenzoros mérés, 15% felett „ellentmondó adatok".
+- **Kinek szól** — három konkrét helyzet: házifeladat, barkácsolás, tanterem.
+- **GYIK** — pontosság, iPhone-kompatibilitás, fotók sorsa, ár, fiók.
+  Natív `details`/`summary` elemekkel.
+- **Feliratkozás + lábléc** — email-form (a leveleződdel küldi el a
+  jelentkezést), kapcsolat, adatvédelmi sor.
 
 ## Tech röviden
 
-React + TypeScript + Vite alapon, Tailwind CSS 4-gyel stilizálva. A mozgásért
-Framer Motion felel (revealek, parallax, mágneses gombok), a Labor 3D-jéért
-pedig Three.js OrbitControls-szal — utóbbi külön chunkban, csak akkor töltődik,
-amikor odagörgetsz.
+React + TypeScript + Vite, Tailwind CSS 4, Lucide ikonok. A belépés-animációk
+egy ~30 soros IntersectionObserver-hook (`src/lib/reveal.tsx`); a Labor
+three.js-modellje külön lazy chunkban töltődik, csak ha odagörgetsz. A
+hibaoldalak önálló statikus HTML-fájlok (`public/error/`, kódonként egy).
+
+```
+public/
+  404.html        # vékony átirányító /error/404.html-re
+  error/          # 400…504, önálló oldalak, világos móddal
+  favicon.svg     # Cubimera kocka-mark
+  og.png          # Open Graph kép (a heroról)
+src/
+  components/
+    Nav.tsx       # fejléc + mobilmenü
+    Hero.tsx      # állítás + feliratkozó + iPhone
+    HowItWorks.tsx# 3 lépés, váltakozó elrendezés
+    Lab.tsx       # 6 test, forgatható three.js + élő számok
+    Physics.tsx   # 3 törvényszimuláció SVG-animációval
+    SolidViewer.tsx # three.js nézegető (lazy chunk)
+    Proof.tsx     # interaktív ellenőrzés-demo
+    Audience.tsx  # 3 célhelyzet
+    Faq.tsx       # natív lenyílók
+    Final.tsx     # záró CTA + lábléc
+    Signup.tsx    # email-form (CONTACT_EMAIL egy helyen)
+    Phone.tsx     # iPhone SVG-keret + 3 app-képernyő
+  lib/
+    reveal.tsx    # görgetéses belépés + közelség-figyelés
+    solids.ts     # térfogat/felszín képletek (az appból)
+    theme.ts      # világos/sötét mód megosztott állapota
+    i18n.tsx      # HU/EN szótár + nyelvváltó állapota
+  App.tsx         # összerakás + error-átirányítások
+```
 
 ## Licenc
 

@@ -1,119 +1,155 @@
-import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
-import { Box, Menu, X } from "lucide-react";
-import { useEffect, useState } from "react";
-import { ThemeToggle } from "./ui";
+import { Moon, Sun } from "lucide-react";
+import { useState } from "react";
+import { useLang, type Lang } from "../lib/i18n";
+import { useTheme } from "../lib/theme";
 
-const LINKS = [
-  { href: "#funkciok", label: "Funkciók" },
-  { href: "#igy-mukodik", label: "Így működik" },
-  { href: "#labor", label: "Labor" },
-  { href: "#app", label: "Az app" },
-];
+const logo = `${import.meta.env.BASE_URL}logo.png`;
 
-export default function Nav() {
-  const [scrolled, setScrolled] = useState(false);
+function LangToggle() {
+  const { lang, setLang } = useLang();
+  const btn = (l: Lang, label: string) => (
+    <button
+      key={l}
+      type="button"
+      onClick={() => setLang(l)}
+      aria-pressed={lang === l}
+      aria-label={l === "hu" ? "Magyar nyelv" : "English language"}
+      className={`rounded px-2 py-1 font-mono text-xs font-semibold transition-colors duration-150 ${
+        lang === l
+          ? "bg-ink text-paper dark:bg-bone dark:text-black"
+          : "text-ink/55 hover:text-ink dark:text-bone/55 dark:hover:text-bone"
+      }`}
+    >
+      {label}
+    </button>
+  );
+  return (
+    <div
+      role="group"
+      aria-label="Nyelv / Language"
+      className="flex items-center gap-0.5 rounded-md border border-line p-0.5 dark:border-white/15"
+    >
+      {btn("hu", "HU")}
+      {btn("en", "EN")}
+    </div>
+  );
+}
+
+function ThemeToggle() {
+  const { theme, toggle } = useTheme();
+  const { t } = useLang();
+  const dark = theme === "dark";
+  return (
+    <button
+      type="button"
+      onClick={(e) => toggle({ x: e.clientX, y: e.clientY })}
+      aria-label={dark ? t.a11y.lightMode : t.a11y.darkMode}
+      title={dark ? t.a11y.lightMode : t.a11y.darkMode}
+      className="grid h-9 w-9 place-items-center rounded-md border border-line text-ink/70 transition-colors duration-150 hover:border-accent hover:text-accent-ink dark:border-white/15 dark:text-bone/70 dark:hover:border-glow dark:hover:text-glow"
+    >
+      {dark ? <Sun size={17} /> : <Moon size={17} />}
+    </button>
+  );
+}
+
+/* Linkenkénti fix hely mindkét nyelven a leghosszabb felirathoz méretezve —
+   így a nyelvváltás nem mozgatja a sort. */
+const LINK_WIDTHS = ["15ch", "6ch", "8ch", "10ch", "9ch", "5ch"];
+
+export function Nav() {
   const [open, setOpen] = useState(false);
-  const { scrollYProgress } = useScroll();
-  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 25 });
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  const { t } = useLang();
 
   return (
-    <motion.header
-      initial={{ y: -70, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-      className="fixed inset-x-0 top-0 z-50"
-    >
-      {/* görgetésjelző hajszálvonal */}
-      <motion.div
-        aria-hidden
-        style={{ scaleX: progress }}
-        className="absolute inset-x-0 top-0 z-[60] h-[2px] origin-left bg-cyan-600 dark:bg-cyan-300"
-      />
-      <div
-        className={`mx-auto flex max-w-6xl items-center justify-between px-5 transition-all duration-500 ${
-          scrolled ? "py-3" : "py-5"
-        }`}
+    <header className="sticky top-0 z-40 border-b border-line bg-paper dark:border-white/15 dark:bg-black">
+      <nav
+        aria-label={t.a11y.mainNav}
+        className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5"
       >
-        <div
-          className={`pointer-events-none absolute inset-0 border-b transition-all duration-500 ${
-            scrolled
-              ? "border-black/10 bg-white/80 backdrop-blur-xl dark:border-white/10 dark:bg-[#050607]/80"
-              : "border-transparent bg-transparent"
-          }`}
-        />
-        <a href="#top" className="relative flex items-center gap-2.5">
-          <span className="grid h-9 w-9 place-items-center rounded-xl border border-cyan-600/40 bg-cyan-600/10 dark:border-cyan-400/50 dark:bg-cyan-400/10">
-            <Box className="h-4.5 w-4.5 text-cyan-700 dark:text-cyan-300" size={18} />
-          </span>
-          <span className="font-display text-lg font-bold tracking-tight">
-            Cubimera
-          </span>
+        <a href="#top" className="flex items-center gap-2.5" aria-label={t.a11y.home}>
+          <img src={logo} alt="" width="28" height="28" className="h-7 w-7 rounded-md" />
+          <span className="text-[17px] font-bold tracking-tight">Cubimera</span>
         </a>
 
-        <nav className="relative hidden items-center gap-8 md:flex">
-          {LINKS.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              className="group relative text-sm text-black/60 transition-colors hover:text-black dark:text-white/60 dark:hover:text-white"
-            >
-              {l.label}
-              <span className="absolute -bottom-1 left-0 h-px w-0 bg-cyan-600 transition-all duration-300 group-hover:w-full dark:bg-cyan-300" />
-            </a>
-          ))}
-        </nav>
-
-        <div className="relative hidden items-center gap-3 md:flex">
-          <ThemeToggle />
-          <a
-            href="#app"
-            className="rounded-full bg-black px-5 py-2.5 text-sm font-semibold text-white transition-colors duration-300 hover:bg-cyan-900 dark:bg-white dark:text-black dark:hover:bg-cyan-300"
-          >
-            Letöltöm
-          </a>
-        </div>
-
-        <div className="relative flex items-center gap-2 md:hidden">
-          <ThemeToggle />
-          <button
-            onClick={() => setOpen(!open)}
-            className="rounded-lg border border-black/10 p-2 dark:border-white/10"
-            aria-label="Menü"
-          >
-            {open ? <X size={20} /> : <Menu size={20} />}
-          </button>
-        </div>
-      </div>
-
-      <AnimatePresence>
-        {open && (
-          <motion.nav
-            initial={{ opacity: 0, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.25 }}
-            className="mx-4 rounded-2xl border border-black/10 bg-white/95 p-4 backdrop-blur-xl md:hidden dark:border-white/10 dark:bg-[#0b0e10]/95"
-          >
-            {LINKS.map((l) => (
+        <ul className="hidden items-center gap-4 lg:flex">
+          {t.nav.links.map((l, i) => (
+            <li key={l.href}>
               <a
-                key={l.href}
                 href={l.href}
-                onClick={() => setOpen(false)}
-                className="block rounded-xl px-4 py-3 text-black/80 hover:bg-black/5 dark:text-white/80 dark:hover:bg-white/5"
+                style={{ minWidth: LINK_WIDTHS[i] ?? "8ch" }}
+                className="block text-center text-[15px] text-ink/70 underline-offset-4 transition-colors duration-150 hover:text-ink hover:underline dark:text-bone/70 dark:hover:text-bone"
               >
                 {l.label}
               </a>
+            </li>
+          ))}
+        </ul>
+
+        <div className="hidden items-center gap-2.5 lg:flex">
+          <LangToggle />
+          <ThemeToggle />
+          <a
+            href="#feliratkozas"
+            style={{ minWidth: "10.5rem" }}
+            className="rounded-md bg-accent px-4 py-2.5 text-center text-sm font-semibold whitespace-nowrap text-white transition-colors duration-150 hover:bg-accent-ink dark:bg-glow dark:text-black dark:hover:bg-[#8cecfb]"
+          >
+            {t.nav.cta}
+          </a>
+        </div>
+
+        <div className="flex items-center gap-2 lg:hidden">
+          <LangToggle />
+          <ThemeToggle />
+          <button
+            type="button"
+            onClick={() => setOpen(!open)}
+            aria-expanded={open}
+            aria-label={open ? t.a11y.closeMenu : t.a11y.openMenu}
+            className="grid h-9 w-9 place-items-center rounded-md border border-line text-xl leading-none dark:border-white/15"
+          >
+            {open ? "×" : "≡"}
+          </button>
+        </div>
+      </nav>
+
+      {open && (
+        <nav aria-label={t.a11y.mobileNav} className="border-t border-line lg:hidden dark:border-white/15">
+          <ul className="mx-auto max-w-6xl px-5 py-2">
+            {t.nav.links.map((l) => (
+              <li key={l.href} className="border-b border-line/60 last:border-0 dark:border-white/10">
+                <a
+                  href={l.href}
+                  onClick={() => setOpen(false)}
+                  className="block py-3 text-[16px]"
+                >
+                  {l.label}
+                </a>
+              </li>
             ))}
-          </motion.nav>
-        )}
-      </AnimatePresence>
-    </motion.header>
+            <li className="py-3">
+              <a
+                href="#feliratkozas"
+                onClick={() => setOpen(false)}
+                className="block rounded-md bg-accent px-4 py-3 text-center text-[15px] font-semibold text-white dark:bg-glow dark:text-black"
+              >
+                {t.nav.cta}
+              </a>
+            </li>
+          </ul>
+        </nav>
+      )}
+    </header>
+  );
+}
+
+export function Eyebrow({ index, label, tag }: { index: string; label: string; tag: string }) {
+  return (
+    <div className="mb-5 flex items-center gap-4">
+      <p className="font-mono text-xs font-semibold tracking-[0.2em] text-accent-ink uppercase dark:text-glow">
+        {index} — {label}
+      </p>
+      <span aria-hidden="true" className="h-px flex-1 bg-line dark:bg-white/15" />
+      <span className="font-mono text-[11px] tracking-widest text-muted dark:text-ash">{tag}</span>
+    </div>
   );
 }

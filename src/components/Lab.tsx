@@ -1,7 +1,8 @@
-import { AnimatePresence, motion, useInView } from "framer-motion";
-import { lazy, Suspense, useRef, useState } from "react";
+import { lazy, Suspense, useState } from "react";
+import { Eyebrow } from "./Nav";
 import { SOLIDS, fmt, type SolidId } from "../lib/solids";
-import { Reveal } from "./ui";
+import { useLang, type Lang } from "../lib/i18n";
+import { Reveal, useInViewOnce } from "../lib/reveal";
 
 /* three.js csak akkor töltődik, ha a Labor a közelbe ér */
 const SolidViewer = lazy(() => import("./SolidViewer"));
@@ -9,16 +10,14 @@ const SolidViewer = lazy(() => import("./SolidViewer"));
 function ViewerFallback() {
   return (
     <div className="grid h-64 w-full place-items-center md:h-72">
-      <div className="h-24 w-24 rounded-2xl border border-black/15 dark:border-white/15" />
+      <div className="h-24 w-24 rounded-md border border-line dark:border-white/15" />
     </div>
   );
 }
 
-/* Forgatható 3D drótváz-előnézet three.js-szel (lásd SolidViewer) */
-
-export default function Lab() {
-  const viewerRef = useRef<HTMLDivElement>(null);
-  const viewerNear = useInView(viewerRef, { once: true, margin: "500px" });
+export function Lab() {
+  const { ref, inView } = useInViewOnce();
+  const { t, lang } = useLang();
   const [id, setId] = useState<SolidId>("cylinder");
   const solid = SOLIDS.find((s) => s.id === id)!;
   const [vals, setVals] = useState<number[]>(solid.params.map((p) => p.def));
@@ -32,103 +31,93 @@ export default function Lab() {
   const A = solid.surface(vals);
 
   return (
-    <section id="labor" className="relative scroll-mt-20 py-24 md:py-36">
-      <div className="mx-auto max-w-6xl px-5">
+    <section id="labor" aria-labelledby="labor-cim" className="scroll-mt-20 border-t border-line dark:border-white/15">
+      <div className="mx-auto max-w-6xl px-5 py-16 md:py-24">
+        <Eyebrow index="02" label={t.lab.eyebrow} tag={t.lab.tag} />
         <Reveal>
-          <div className="mb-6 flex items-center gap-4">
-            <p className="text-xs font-semibold tracking-[0.3em] text-cyan-700 uppercase dark:text-cyan-300">
-              03 — Labor
-            </p>
-            <span aria-hidden className="h-px flex-1 bg-black/15 dark:bg-white/15" />
-            <span className="font-mono text-[11px] tracking-widest text-black/40 dark:text-white/40">
-              INTERAKTÍV
-            </span>
-          </div>
-          <h2 className="font-display max-w-3xl text-4xl font-bold leading-[1.02] tracking-tight md:text-6xl">
-            Próbáld ki.
+          <h2
+            id="labor-cim"
+            className="max-w-[16ch] text-3xl font-bold tracking-tight text-balance md:text-5xl md:leading-[1.05]"
+          >
+            {t.lab.titleA}
             <br />
-            <span className="text-black/40 dark:text-white/40">Ugyanaz a matek, mint az appban.</span>
+            {t.lab.titleB}
           </h2>
-          <p className="mt-5 max-w-xl leading-relaxed text-black/60 dark:text-white/55">
-            Válassz testet, húzd a csúszkákat — a térfogat és a felszín élőben
-            számolódik, pontosan azokkal a képletekkel, amiket a Cubimera is
-            használ.
+        </Reveal>
+        <Reveal>
+          <p className="mt-4 max-w-[52ch] text-[16px] leading-relaxed text-ink/75 md:text-lg dark:text-bone/75">
+            {t.lab.intro}
           </p>
         </Reveal>
 
-        <Reveal delay={0.1}>
-          <div className="glass mt-12 overflow-hidden rounded-3xl">
-            <div className="flex flex-wrap gap-2 border-b border-black/10 dark:border-white/8 p-4">
+        <Reveal>
+          <div className="mt-10 overflow-hidden rounded-md border border-line bg-white dark:border-white/15 dark:bg-[#0d0d0c]">
+            <div className="flex flex-wrap gap-2 border-b border-line p-4 dark:border-white/15" role="tablist" aria-label={t.a11y.solidsTabs}>
               {SOLIDS.map((s) => (
                 <button
                   key={s.id}
+                  role="tab"
+                  aria-selected={s.id === id}
                   onClick={() => pick(s.id)}
-                  className={`rounded-full px-4 py-2 text-sm font-semibold transition-all duration-300 ${
+                  className={`rounded-md px-4 py-2 text-sm font-semibold transition-colors duration-150 ${
                     s.id === id
-                      ? "bg-cyan-300 text-black"
-                      : "border border-black/15 text-black/60 hover:border-cyan-600/50 hover:text-black dark:border-white/10 dark:text-white/60 dark:hover:border-cyan-300/40 dark:hover:text-white"
+                      ? "bg-ink text-paper dark:bg-bone dark:text-black"
+                      : "border border-line text-ink/65 hover:border-accent hover:text-accent-ink dark:border-white/15 dark:text-bone/65 dark:hover:border-glow dark:hover:text-glow"
                   }`}
                 >
-                  {s.name}
+                  {t.lab.names[s.id]}
                 </button>
               ))}
             </div>
 
             <div className="grid md:grid-cols-2">
-              <div
-                ref={viewerRef}
-                className="relative border-b border-black/10 dark:border-white/8 md:border-b-0 md:border-r"
-              >
-                {viewerNear ? (
+              <div ref={ref} className="relative border-b border-line md:border-r md:border-b-0 dark:border-white/15">
+                {inView ? (
                   <Suspense fallback={<ViewerFallback />}>
                     <SolidViewer id={id} vals={vals} />
                   </Suspense>
                 ) : (
                   <ViewerFallback />
                 )}
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={id + V.toFixed(1)}
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.3 }}
-                    className="flex gap-8 px-6 pb-6"
-                  >
-                    <div>
-                      <p className="text-[11px] tracking-widest text-black/50 dark:text-white/45 uppercase">
-                        Térfogat
-                      </p>
-                      <p className="font-display text-3xl font-bold text-cyan-700 dark:text-cyan-300">
-                        {fmt(V)}{" "}
-                        <span className="text-sm font-medium text-black/50 dark:text-white/40">cm³</span>
-                      </p>
-                    </div>
-                    <div>
-                      <p className="text-[11px] tracking-widest text-black/50 dark:text-white/45 uppercase">
-                        Felszín
-                      </p>
-                      <p className="font-display text-3xl font-bold">
-                        {fmt(A)}{" "}
-                        <span className="text-sm font-medium text-black/50 dark:text-white/40">cm²</span>
-                      </p>
-                    </div>
-                  </motion.div>
-                </AnimatePresence>
+                <div className="flex gap-8 px-6 pb-6">
+                  <div>
+                    <p className="font-mono text-[11px] tracking-[0.2em] text-muted uppercase dark:text-ash">
+                      {t.lab.volume}
+                    </p>
+                    <p className="mt-1 text-3xl font-bold tracking-tight tabular-nums">
+                      {fmt(V, lang as Lang)}{" "}
+                      <span className="text-sm font-medium text-muted dark:text-ash">cm³</span>
+                    </p>
+                  </div>
+                  <div>
+                    <p className="font-mono text-[11px] tracking-[0.2em] text-muted uppercase dark:text-ash">
+                      {t.lab.surface}
+                    </p>
+                    <p className="mt-1 text-3xl font-bold tracking-tight tabular-nums">
+                      {fmt(A, lang as Lang)}{" "}
+                      <span className="text-sm font-medium text-muted dark:text-ash">cm²</span>
+                    </p>
+                  </div>
+                </div>
               </div>
 
               <div className="space-y-6 p-6 md:p-8">
-                <p className="font-display text-lg font-bold">
-                  {solid.name} <span className="text-black/50 dark:text-white/35">· cm</span>
+                <p className="text-lg font-bold tracking-tight">
+                  {t.lab.names[id]}{" "}
+                  <span className="font-normal text-muted dark:text-ash">· {t.lab.cm}</span>
                 </p>
                 {solid.params.map((p, i) => (
                   <div key={p.key}>
-                    <div className="mb-2 flex items-center justify-between text-sm">
-                      <span className="text-black/60 dark:text-white/60">{p.label}</span>
-                      <span className="font-mono font-semibold text-cyan-700 dark:text-cyan-300">
+                    <div className="mb-2 flex items-center justify-between text-[15px]">
+                      <label htmlFor={`lab-${p.key}`} className="text-ink/75 dark:text-bone/75">
+                        {t.lab.params[p.key as keyof typeof t.lab.params]}
+                      </label>
+                      <span className="font-mono font-semibold text-accent-ink tabular-nums dark:text-glow">
                         {vals[i].toFixed(1)}
                       </span>
                     </div>
                     <input
+                      id={`lab-${p.key}`}
                       type="range"
                       min={p.min}
                       max={p.max}
@@ -143,12 +132,8 @@ export default function Lab() {
                     />
                   </div>
                 ))}
-                <p className="rounded-2xl border border-black/10 bg-black/[0.03] p-4 font-mono text-xs leading-relaxed text-black/60 dark:border-white/8 dark:bg-white/[0.03] dark:text-white/40">
-                  V ≈ {fmt(V)} cm³ · A ≈ {fmt(A)} cm²
-                  <br />
-                  <span className="text-emerald-700 dark:text-emerald-300/80">
-                    ✓ egyértelmű — megszerkeszthető
-                  </span>
+                <p className="rounded-md border border-line bg-paper p-4 font-mono text-xs leading-relaxed text-muted dark:border-white/15 dark:bg-black dark:text-ash">
+                  {t.lab.formula.replace("{V}", fmt(V, lang as Lang)).replace("{A}", fmt(A, lang as Lang))}
                 </p>
               </div>
             </div>
