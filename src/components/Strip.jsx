@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { WRAP } from "./ui";
 
-/* hand-drawn solids under the hero; the dashed blue lines are the hidden edges */
+/* kézzel rajzolt testek a hero alatt; a szaggatott kék vonalak a takart élek */
 const SOLIDS = [
   { k: "kocka", name: "Kocka", f: "V = a³", hid: "M30 75 L45 63 L45 28 M45 63 L75 63", d: "M30 40 L60 40 L60 75 L30 75 Z M30 40 L45 28 L75 28 L60 40 M60 75 L75 63 L75 28" },
   { k: "teglatest", name: "Téglatest", f: "V = a·b·c", hid: "M14 70 L30 58 L30 34 M30 58 L84 58", d: "M14 46 L68 46 L68 70 L14 70 Z M14 46 L30 34 L84 34 L68 46 M68 70 L84 58 L84 34" },
@@ -24,32 +24,30 @@ export default function Strip({ selected, onPick }) {
   }, []);
 
   return (
-    <div ref={ref} className="border-b-[1.5px] border-ink bg-card" aria-label="Válassz testet a fenti ábrához">
-      <div className={`${WRAP} grid grid-cols-6 narrow:grid-cols-3`}>
+    <div ref={ref} className="border-b border-white/10" aria-label="Válassz testet a fenti ábrához">
+      <div className={`${WRAP} flex gap-[12px] overflow-x-auto py-[20px] narrow:grid narrow:grid-cols-3 narrow:overflow-visible`}>
         {SOLIDS.map((s, i) => {
           const sel = s.k === selected;
-          const edges = [
-            i === 5 ? "border-r-[1.5px]" : "",
-            i === 2 ? "narrow:border-r-[1.5px]" : "",
-            i >= 3 ? "narrow:border-t-[1.5px]" : "",
-          ].join(" ");
           return (
             <button
               key={s.k}
               onClick={() => onPick(s.k)}
-              className={`group m-0 text-inherit [font:inherit] [text-align:inherit] [letter-spacing:inherit] cursor-pointer grid justify-items-center gap-[2px] pt-[18px] px-[6px] pb-[16px] border-0 border-l-[1.5px] border-ink ${edges} outline-none focus-visible:outline-2 focus-visible:outline-blue focus-visible:-outline-offset-4 ${sel ? "bg-[rgba(10,108,255,.07)] shadow-[inset_0_-3px_0_var(--color-blue)]" : "bg-transparent hover:bg-paper-2"}`}
+              aria-pressed={sel}
+              className={`group m-0 shrink-0 narrow:shrink text-inherit [font:inherit] cursor-pointer flex-1 grid justify-items-center gap-[2px] rounded-[20px] px-[10px] pt-[16px] pb-[14px] border outline-none transition-all duration-200 hover:-translate-y-[3px] focus-visible:outline-2 focus-visible:outline-white ${sel
+                ? "strip-sel border-transparent bg-[#ececee] shadow-[0_18px_44px_-18px_rgba(0,0,0,0.9)]"
+                : "border-white/10 bg-white/[0.04] hover:bg-white/[0.08] hover:border-white/20"}`}
             >
-              <svg viewBox="0 0 100 90" className="w-[92px] h-[82px] overflow-visible">
-                <path d={s.hid} className={`${PATH} stroke-blue stroke-[1.4] [stroke-dasharray:4_4] transition-opacity duration-[.4s] delay-[.9s] ease-[ease] ${drawn ? "opacity-100" : "opacity-0"}`} />
+              <svg viewBox="0 0 100 90" className="w-[84px] h-[74px] overflow-visible">
+                <path d={s.hid} className={`${PATH} stroke-[#8f959e] stroke-[1.4] [stroke-dasharray:4_4] transition-opacity duration-[.4s] delay-[.9s] ease-[ease] ${drawn ? "opacity-80" : "opacity-0"}`} />
                 <path
                   d={s.d}
                   pathLength="100"
-                  className={`${PATH} [stroke-dasharray:100] [stroke-dashoffset:100] motion-reduce:[stroke-dashoffset:0] motion-reduce:animate-none ${sel ? "stroke-blue" : "stroke-ink group-hover:stroke-blue"} ${drawn ? "animate-pen" : ""}`}
+                  className={`${PATH} [stroke-dasharray:100] [stroke-dashoffset:100] motion-reduce:[stroke-dashoffset:0] motion-reduce:animate-none ${sel ? "stroke-black" : "stroke-ink/85 group-hover:stroke-ink"} ${drawn ? "animate-pen" : ""}`}
                   style={drawn ? { animationDelay: `${i * 0.12}s` } : undefined}
                 />
               </svg>
-              <b className={`text-[15px] tracking-[-.01em] ${sel ? "text-blue" : ""}`}>{s.name}</b>
-              <i className="font-serif text-[16px] text-ink-2">{s.f}</i>
+              <b className={`text-[15px] tracking-[-0.01em] ${sel ? "text-black" : "text-ink"}`}>{s.name}</b>
+              <i className={`font-serif text-[15px] not-italic ${sel ? "text-black/60" : "text-muted"}`}>{s.f}</i>
             </button>
           );
         })}

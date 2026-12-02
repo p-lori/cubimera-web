@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { prism, pyramid, rect, foldFaces, cylPatches, conePatches, spherePatches, patchGeometry, ease3 } from "../lib/geometry";
 import { makeScene, dispose, buildPoly, drawMat, dimMat, edgeMat, REDUCED } from "../lib/scene";
-import { Btn, WRAP, Corner, CropMarks } from "./ui";
+import { Btn, WRAP, Corner } from "./ui";
 import Strip from "./Strip";
 
 /* the solids the hero can show (the strip below picks one) */
@@ -162,16 +162,16 @@ export default function Hero({ topRef }) {
   return (
     <div>
       <div ref={pinInRef} className={pin.on ? "sticky z-[2]" : ""} style={pin.on ? { top: pin.top } : undefined}>
-        <div className="relative pt-[54px] pb-[40px] border-b-[1.5px] border-ink">
+        <div className="relative pt-[132px] pb-[48px] border-b border-white/10">
           <div className={`${WRAP} grid grid-cols-[1.05fr_1fr] gap-[32px] items-center tab:grid-cols-1`}>
             <div>
-              <div className="font-mono text-[13px] tracking-[0.06em] uppercase text-ink-2 flex gap-[14px] flex-wrap [&>span]:border-[1.5px] [&>span]:border-ink [&>span]:px-[8px] [&>span]:py-[3px] [&>span]:bg-card">
+              <div className="chip-row font-mono text-[12px] tracking-[0.08em] uppercase text-ink-2 flex gap-[10px] flex-wrap [&>span]:border [&>span]:border-white/15 [&>span]:rounded-full [&>span]:px-[13px] [&>span]:py-[6px] [&>span]:bg-white/[0.06] [&>span]:backdrop-blur-md">
                 <span>iPhone-app</span><span>LiDAR</span><span>Magyar érettségi</span>
               </div>
-              <h1 className="text-[length:clamp(52px,8.4vw,124px)] phone:text-[length:clamp(64px,18vw,124px)] leading-[0.88] tracking-[-0.045em] font-extrabold mt-[22px] mx-0 mb-[18px]">
+              <h1 className="text-ink text-[length:clamp(52px,8.4vw,124px)] phone:text-[length:clamp(64px,18vw,124px)] leading-[0.88] tracking-[-0.045em] font-extrabold mt-[22px] mx-0 mb-[18px]">
                 A tér,<br />amit{" "}
-                <span className="relative whitespace-nowrap after:content-[''] after:absolute after:left-0 after:right-0 after:bottom-[0.06em] after:h-[0.12em] after:bg-orange after:-z-1">végre</span>
-                <br /><span className="[-webkit-text-stroke:2px_var(--color-ink)] text-transparent">látsz.</span>
+                <span className="whitespace-nowrap text-[#ff6b2c]">végre</span>
+                <br />látsz.
               </h1>
               <p className="text-[21px] phone:text-[18px] max-w-[540px] text-ink-2 mt-0 mx-0 mb-[28px] [&_b]:text-ink">
                 A tankönyvben a gúla egy lapos rajz. A Cubimerában <b>megfogod, megforgatod és kihajtogatod</b>. LiDAR-os iPhone Pro-val valódi tárgyakat is lemérhetsz, és egy <b>saját matematikai motor</b> számol ki minden számot, amit az app kiír.
@@ -182,14 +182,13 @@ export default function Hero({ topRef }) {
               </div>
               <div className="font-mono text-[12px] text-muted mt-[16px]">Görgess lefelé: a hálóból összeáll a test. Lent másik testet is választhatsz.</div>
             </div>
-            <div ref={stageRef} className="relative aspect-square w-full border-[1.5px] border-ink bg-card cursor-grab desk:max-w-[max(380px,calc(100vh-140px))] desk:justify-self-end desk:self-start tab:order-first tab:max-w-[520px] tab:mx-auto">
-              <CropMarks />
+            <div ref={stageRef} className="relative aspect-square w-full rounded-[28px] overflow-hidden border border-white/10 bg-bp cursor-grab shadow-[0_30px_80px_-30px_rgba(0,0,0,0.9)] desk:max-w-[max(380px,calc(100vh-140px))] desk:justify-self-end desk:self-start tab:order-first tab:max-w-[520px] tab:mx-auto">
               <canvas ref={canvasRef} className="block w-full h-full cursor-grab active:cursor-grabbing" role="img" aria-label="Forgatható test, amely görgetésre a hálójából összeáll" />
               <Corner at="tl">ÁBRA 00 · <b>{H.title}</b></Corner>
               <Corner at="tr">{H.dims}</Corner>
               <Corner at="bl" ref={foldRef} dangerouslySetInnerHTML={{ __html: "KITERÍTÉS · <b>0 %</b>" }} />
               <Corner at="br">húzd ↻</Corner>
-              <div ref={dimRef} className="absolute font-mono text-[13px] font-semibold text-orange bg-paper border-[1.5px] border-ink px-[7px] py-[2px] pointer-events-none -translate-x-1/2 -translate-y-1/2 whitespace-nowrap transition-opacity duration-[80ms] ease-[ease]">{H.dim || ""}</div>
+              <div ref={dimRef} className="absolute z-10 font-mono text-[12px] font-semibold text-[#201002] bg-[#ff6b2c] rounded-full px-[10px] py-[3px] shadow-lg pointer-events-none -translate-x-1/2 -translate-y-1/2 whitespace-nowrap transition-opacity duration-[80ms] ease-[ease]">{H.dim || ""}</div>
             </div>
           </div>
         </div>

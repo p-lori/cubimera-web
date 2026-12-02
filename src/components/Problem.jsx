@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Section, SecHead, FIG, FigLabel, BORDER, Seal, useReveal, revealClass } from "./ui";
+import { Section, SecHead, BORDER, Seal, useReveal, revealClass } from "./ui";
 
 const TAG = "font-mono text-[12px] uppercase tracking-[0.06em] inline-block px-[8px] py-[3px] border-[1.5px] border-current mb-[18px]";
 const WORK = "font-serif italic text-[23px] leading-[1.65]";
@@ -28,9 +28,8 @@ export default function Problem() {
       </SecHead>
       <div
         ref={el => { revealRef.current = el; boxRef.current = el; }}
-        className={`grid grid-cols-2 tab:grid-cols-1 gap-0 ${BORDER} bg-card ${revealClass(shown)} ${FIG}`}
+        className={`grid grid-cols-2 tab:grid-cols-1 gap-0 ${BORDER} bg-card ${revealClass(shown)}`}
       >
-        <FigLabel>ÁBRA 01 · HIBAKERESÉS</FigLabel>
         <div className="p-[30px] relative min-h-[260px] phone:min-h-0">
           <span className={`${TAG} text-orange`}>Ilyet egy chatbot is elkövethet</span>
           <div className={WORK}>

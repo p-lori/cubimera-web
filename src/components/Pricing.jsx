@@ -1,4 +1,4 @@
-import { Section, Reveal, FIG, FigLabel, BORDER } from "./ui";
+import { Section, Reveal } from "./ui";
 
 /* the two plans */
 const PLANS = [
@@ -14,10 +14,9 @@ function cellBorders(first) {
 export default function Pricing() {
   return (
     <Section id="ar">
-      <Reveal className={`grid grid-cols-2 tab:grid-cols-1 ${BORDER} bg-card ${FIG}`}>
-        <FigLabel>RAJZLAP · SZÖVEGMEZŐ</FigLabel>
+      <Reveal className={`grid grid-cols-2 tab:grid-cols-1 border border-white/10 rounded-none bg-card`}>
         {PLANS.map((p, i) => (
-          <div key={p.name} className={`${cellBorders(i === 0)} ${p.pro ? "[background:repeating-linear-gradient(135deg,rgba(10,108,255,.07)_0_2px,transparent_2px_10px),var(--color-card)] shadow-[inset_0_0_0_3px_var(--color-blue)]" : ""}`}>
+          <div key={p.name} className={`${cellBorders(i === 0)} ${p.pro ? "bg-white/[0.05] shadow-[inset_0_0_0_1.5px_#ff6b2c]" : ""}`}>
             <h3 className="mt-0 mx-0 mb-[6px] text-[24px]">{p.name}</h3>
             <div className="text-[56px] font-extrabold tracking-[-.04em] leading-none mb-[14px]">
               {p.price}{p.per && <> <small className="font-mono text-[15px] font-normal tracking-normal">{p.per}</small></>}

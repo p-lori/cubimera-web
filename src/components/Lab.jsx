@@ -3,13 +3,13 @@ import * as THREE from "three";
 import { foldFaces } from "../lib/geometry";
 import { SOLIDS, fmt } from "../lib/solids";
 import { makeScene, dispose, buildPoly, labMat, edgeMat, ORANGE } from "../lib/scene";
-import { Section, SecHead, Em, Reveal, FIG, FigLabel, BORDER, Corner, Ctrl, RANGE } from "./ui";
+import { Section, SecHead, Em, Reveal, BORDER, Corner, Ctrl, RANGE } from "./ui";
 
 const dashMat = new THREE.LineDashedMaterial({ color: ORANGE, dashSize: 0.35, gapSize: 0.22, depthTest: false, transparent: true });
 const defaults = k => Object.fromEntries(SOLIDS[k].params.map(([id, , def]) => [id, def]));
 
-const CHIP = "font-mono text-[12px] py-[7px] px-[10px] border-[1.5px] border-ink cursor-pointer uppercase tracking-[0.03em] focus-visible:outline-2 focus-visible:outline-blue focus-visible:outline-offset-[5px]";
-const chipLook = on => on ? "bg-ink text-paper" : "bg-transparent hover:bg-paper-2";
+const CHIP = "font-sans font-semibold text-[13px] py-[8px] px-[14px] rounded-full border cursor-pointer focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-[2px] transition-colors";
+const chipLook = on => on ? "bg-[#ff6b2c] text-[#201002] border-transparent" : "text-ink border-white/20 bg-white/[0.07] hover:bg-white/[0.13]";
 
 /* the 3D view: rebuilt whenever the solid, its sizes, the fold or the helper lines change */
 function buildSolid(S, kind, params, fold, showHelp) {
@@ -102,17 +102,16 @@ export default function Lab() {
       <SecHead num="02" label="Testlabor" title={<>Válassz testet. <Em>Csavarj rajta egyet.</Em></>}>
         Ez ugyanaz a motor, ami az appban fut. Húzd a testet, állítsd az éleket, és nézd, hogyan változik a térfogat. A kiterítés csúszkával hálóvá nyitod szét.
       </SecHead>
-      <Reveal className={`grid grid-cols-[1.35fr_1fr] tab:grid-cols-[minmax(0,1fr)] ${BORDER} bg-card ${FIG}`}>
-        <FigLabel>ÁBRA 02 · TESTLABOR</FigLabel>
+      <Reveal className={`grid grid-cols-[1.35fr_1fr] tab:grid-cols-[minmax(0,1fr)] ${BORDER} bg-card`}>
         <div className="relative min-h-[520px] border-r-[1.5px] border-ink cursor-grab tab:min-w-0 tab:border-r-0 tab:border-b-[1.5px] tab:min-h-[400px]">
           <canvas ref={canvasRef} className="absolute inset-0 w-full h-full cursor-grab" role="img" aria-label="Forgatható, kiteríthető test a kiválasztott méretekkel" />
           <Corner at="tl">ÁBRA 02 · <b>{solid.name.toUpperCase()}</b></Corner>
           <Corner at="tr">húzd ↻ · görgess ±</Corner>
-          <div className={`absolute right-[12px] bottom-[12px] w-[190px] h-[150px] phone:w-[140px] phone:h-[110px] bg-[rgba(251,250,246,0.92)] ${BORDER}`}>
+          <div className={`absolute right-[12px] bottom-[12px] w-[190px] h-[150px] phone:w-[140px] phone:h-[110px] bg-black/60 backdrop-blur-sm ${BORDER}`}>
             <span className="absolute top-[4px] left-[7px] font-mono text-[10px] text-muted uppercase">Háló</span>
             <svg viewBox="0 0 200 160" className="w-full h-full">
               {net.map((points, i) => (
-                <polygon key={i} points={points} fill={i === 0 ? "rgba(10,108,255,.35)" : "rgba(10,108,255,.16)"} stroke="#111" strokeWidth="1.2" strokeLinejoin="round" />
+                <polygon key={i} points={points} fill={i === 0 ? "rgba(91,140,255,.4)" : "rgba(91,140,255,.18)"} stroke="rgba(255,255,255,.9)" strokeWidth="1.2" strokeLinejoin="round" />
               ))}
             </svg>
           </div>

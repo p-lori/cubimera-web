@@ -4,7 +4,7 @@ import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 export const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
 export const COARSE = matchMedia("(pointer: coarse)").matches;
 export const dispose = g => { g.traverse(o => { o.geometry?.dispose(); }); g.clear(); };
-export const INK = 0x111111, BLUE = 0x0a6cff, ORANGE = 0xff5a1f;
+export const INK = 0xf2f2f5, BLUE = 0x17171a, ORANGE = 0xff5a1f;
 
 /* ============ a reusable folding-solid scene ============ */
 export function makeScene(canvas, { orbit = true, autoRotate = true, grid = true } = {}) {
@@ -17,7 +17,7 @@ export function makeScene(canvas, { orbit = true, autoRotate = true, grid = true
   const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(-6, 12, 8); scene.add(key);
   const fill = new THREE.DirectionalLight(0xffffff, 0.8); fill.position.set(8, 4, -6); scene.add(fill);
   if (grid) {
-    const g = new THREE.GridHelper(40, 40, 0xc9c5b8, 0xdedad0); g.position.y = -0.01; scene.add(g);
+    const g = new THREE.GridHelper(40, 40, 0x3a3a3e, 0x1e1e21); g.position.y = -0.01; scene.add(g);
   }
   const root = new THREE.Group(); scene.add(root);
   let controls = null;
@@ -53,7 +53,7 @@ export function makeScene(canvas, { orbit = true, autoRotate = true, grid = true
 
 export const drawMat = new THREE.MeshBasicMaterial({ color: BLUE, transparent: true, opacity: 0.16, side: THREE.DoubleSide, depthWrite: false });
 export const labMat = new THREE.MeshLambertMaterial({ color: BLUE, transparent: true, opacity: 0.32, side: THREE.DoubleSide, depthWrite: false });
-export const dimMat = new THREE.LineBasicMaterial({ color: 0xc23d0c });
+export const dimMat = new THREE.LineBasicMaterial({ color: 0xff6b2c });
 export const faceMat = new THREE.MeshStandardMaterial({ color: BLUE, roughness: 0.55, metalness: 0.0, transparent: true, opacity: 0.82, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
 export const edgeMat = new THREE.LineBasicMaterial({ color: INK });
 

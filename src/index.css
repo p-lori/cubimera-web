@@ -1,4 +1,4 @@
-/* Tailwind without its preflight reset: the page is built on the browser's default element styles */
+/* Cubimera – "éjszakai labor" arculat: sötét, derengő háttér, üvegkártyák, gradiens akcentusok */
 @layer theme, base, components, utilities;
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities);
@@ -9,20 +9,20 @@
 @custom-variant phone (@media (max-width: 520px));
 
 @theme {
-  --color-paper: #f2f0e9;
-  --color-paper-2: #e9e6dc;
-  --color-ink: #111111;
-  --color-ink-2: #3c3b37;
-  --color-muted: #5f5c53;
-  --color-grid: rgba(17, 17, 17, 0.07);
-  --color-grid-strong: rgba(17, 17, 17, 0.13);
-  --color-blue: #0a6cff;
-  --color-orange: #c23d0c;
-  --color-green: #0f7a40;
-  --color-card: #fbfaf6;
-  --color-bp: #0b3d91;
+  --color-paper: #060607;
+  --color-paper-2: #0c0c0e;
+  --color-ink: #f4f4f5;
+  --color-ink-2: #b9bcc2;
+  --color-muted: #8a8d94;
+  --color-grid: rgba(255, 255, 255, 0.05);
+  --color-grid-strong: rgba(255, 255, 255, 0.14);
+  --color-blue: #8f959e;
+  --color-orange: #ff6b2c;
+  --color-green: #34d399;
+  --color-card: rgba(255, 255, 255, 0.045);
+  --color-bp: #050506;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
-  --font-sans: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: "Space Grotesk", system-ui, sans-serif;
   --font-serif: "Newsreader", Georgia, serif;
   --animate-pen: pen 1.3s cubic-bezier(.6, .1, .3, 1) forwards;
   @keyframes pen { to { stroke-dashoffset: 0; } }
@@ -34,18 +34,99 @@
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   body {
     margin: 0;
-    background-color: var(--color-paper);
-    background-image:
-      linear-gradient(var(--color-grid) 1px, transparent 1px),
-      linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
-    background-size: 24px 24px;
     color: var(--color-ink);
     font-family: var(--font-sans);
     font-size: 18px;
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
+    background-color: #050506;
+    background-image:
+      radial-gradient(1000px 420px at 50% -8%, rgba(255, 255, 255, 0.055), transparent 70%);
+    background-attachment: fixed;
   }
   @media (max-width: 520px) { body { font-size: 17px; } }
   a { color: inherit; }
+  ::selection { background: rgba(255, 107, 44, 0.6); color: #fff; }
+}
+
+/* A régi "tinta" keretekből vékony, halvány üveg-elválasztók lesznek.
+   Unlayered szabály, ezért a Tailwind-rétegek fölé érvényesül. */
+.border-ink { border-color: rgba(255, 255, 255, 0.12); }
+
+:root { color-scheme: dark; }
+
+/* ---------- világos mód: a sötét felületek világosba fordulnak ---------- */
+:root[data-theme="light"] {
+  --color-paper: #f1efe9;
+  --color-paper-2: #ffffff;
+  --color-ink: #141417;
+  --color-ink-2: #43464d;
+  --color-muted: #6e7278;
+  --color-grid: rgba(0, 0, 0, 0.07);
+  --color-grid-strong: rgba(0, 0, 0, 0.20);
+  --color-blue: #565b63;
+  --color-card: rgba(0, 0, 0, 0.045);
+  --color-bp: #e7e4dc;
+  color-scheme: light;
+}
+
+[data-theme="light"] body {
+  background-color: #eae8e2;
+  background-image:
+    radial-gradient(1000px 420px at 50% -8%, rgba(0, 0, 0, 0.06), transparent 70%);
+}
+
+/* sötétre égetett utilityk átfestése világos módban (unlayered, ezért nyer) */
+[data-theme="light"] .border-white\/10 { border-color: rgba(0, 0, 0, 0.14); }
+[data-theme="light"] .border-white\/15 { border-color: rgba(0, 0, 0, 0.18); }
+[data-theme="light"] .border-white\/20 { border-color: rgba(0, 0, 0, 0.24); }
+[data-theme="light"] .hover\:border-white\/20:hover { border-color: rgba(0, 0, 0, 0.30); }
+[data-theme="light"] .bg-white\/\[0\.04\] { background-color: rgba(0, 0, 0, 0.04); }
+[data-theme="light"] .bg-white\/\[0\.05\] { background-color: rgba(0, 0, 0, 0.05); }
+[data-theme="light"] .bg-white\/\[0\.06\] { background-color: rgba(0, 0, 0, 0.05); }
+[data-theme="light"] .bg-white\/\[0\.07\] { background-color: rgba(0, 0, 0, 0.06); }
+[data-theme="light"] .bg-white\/\[0\.08\] { background-color: rgba(0, 0, 0, 0.07); }
+[data-theme="light"] .bg-white\/\[0\.12\] { background-color: rgba(0, 0, 0, 0.10); }
+[data-theme="light"] .bg-white\/\[0\.13\] { background-color: rgba(0, 0, 0, 0.11); }
+[data-theme="light"] .bg-white\/10 { background-color: rgba(0, 0, 0, 0.07); }
+[data-theme="light"] .hover\:bg-white\/\[0\.08\]:hover { background-color: rgba(0, 0, 0, 0.08); }
+[data-theme="light"] .hover\:bg-white\/\[0\.12\]:hover { background-color: rgba(0, 0, 0, 0.12); }
+[data-theme="light"] .hover\:bg-white\/\[0\.13\]:hover { background-color: rgba(0, 0, 0, 0.13); }
+[data-theme="light"] .focus-visible\:outline-white:focus-visible { outline-color: #141417; }
+[data-theme="light"] .border-ink { border-color: rgba(0, 0, 0, 0.16); }
+
+/* hero chip-sor: a span-pillek külön szabályt kapnak */
+[data-theme="light"] .chip-row > span { border-color: rgba(0, 0, 0, 0.16); background-color: rgba(0, 0, 0, 0.05); }
+
+/* testválasztó: világosban a kiválasztott kocka sötét lesz */
+[data-theme="light"] .strip-sel { background-color: #17171a; }
+[data-theme="light"] .strip-sel b { color: #f4f4f5; }
+[data-theme="light"] .strip-sel i { color: rgba(255, 255, 255, 0.6); }
+[data-theme="light"] .strip-sel .stroke-black { stroke: #f4f4f5; }
+
+/* lidar oldalsáv elválasztói */
+.sep-strong { border-color: rgba(255, 255, 255, 0.35); }
+[data-theme="light"] .sep-strong { border-color: rgba(0, 0, 0, 0.25); }
+.sep-soft { border-color: rgba(255, 255, 255, 0.45); }
+[data-theme="light"] .sep-soft { border-color: rgba(0, 0, 0, 0.22); }
+
+/* ---------- négyzetátfordulós téma-váltás ---------- */
+.fliptile { perspective: 600px; }
+/* kicsit túlnyúlik a cellán, hogy fordulás közben se maradjon rés a kockák közt */
+.fliptile-inner { position: relative; width: 104%; height: 104%; left: -2%; top: -2%; transform-style: preserve-3d; animation: tileflip 0.5s cubic-bezier(0.45, 0.05, 0.3, 1) forwards; }
+@keyframes tileflip { from { transform: rotateY(0deg); } to { transform: rotateY(180deg); } }
+.fliptile-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.fliptile-back { transform: rotateY(180deg); }
+.flip-icon { display: inline-flex; animation: iconflip 0.45s ease-out; }
+@keyframes iconflip { from { transform: rotateY(90deg); } to { transform: rotateY(0deg); } }
+
+/* amíg a kockahullám söpör végig, minden elem áttűnik az új témába;
+   a késleltetést a JS állítja be az elem képernyő-pozíciója alapján,
+   így minden pont akkor vált, amikor a hullámfront odaér */
+html.flipping #root * {
+  transition: background-color 0.45s ease, border-color 0.45s ease, color 0.45s ease, fill 0.45s ease, stroke 0.45s ease, outline-color 0.45s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fliptile-inner, .flip-icon { animation: none; }
 }
