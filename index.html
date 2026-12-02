@@ -1,42 +1,26 @@
 <!doctype html>
-<html lang="hu" class="dark">
-  <head>
-    <script>
-      try {
-        if (localStorage.getItem("cubimera-theme") === "light") {
-          document.documentElement.classList.remove("dark");
-        }
-        var lang = localStorage.getItem("cubimera-lang");
-        if (lang === "en" || lang === "hu") {
-          document.documentElement.setAttribute("lang", lang);
-        }
-      } catch (e) {}
-    </script>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Cubimera: fotózd le a tárgyat, és megkapod a pontos térfogatát meg a méreteit. iOS-alkalmazás diákoknak és barkácsolóknak."
-    />
-    <meta property="og:type" content="website" />
-    <meta property="og:locale" content="hu_HU" />
-    <meta property="og:title" content="Cubimera — Fotózd le. Kapd meg a pontos térfogatot." />
-    <meta
-      property="og:description"
-      content="Pontos térfogat és méretek fotóból és körbeszkennelésből. Ellenőrzött matek, nem tipp."
-    />
-    <meta property="og:image" content="/og.png" />
-    <link rel="icon" type="image/png" href="/favicon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <title>Cubimera — Fotózd le. Kapd meg a pontos térfogatot.</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cubimera – A tér, amit végre látsz</title>
+<meta name="description" content="Cubimera: iPhone-app a térgeometriához és a fizikához. Forgatható, kiteríthető testek, élő fizikai animációk, LiDAR-mérés, és egy saját matematikai motor, ami minden számot ellenőriz.">
+<meta name="theme-color" content="#f2f0e9">
+<meta property="og:title" content="Cubimera – A tér, amit végre látsz">
+<meta property="og:description" content="Forgatható, kiteríthető testek, élő fizika, LiDAR-mérés és egy saját matematikai motor. iPhone-app a magyar érettségihez.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://cubimera.hu/icon.png">
+<meta name="twitter:card" content="summary">
+<link rel="apple-touch-icon" href="/icon.png">
+<meta property="og:url" content="https://cubimera.hu/">
+<link rel="canonical" href="https://cubimera.hu/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 28 10v12L16 29 4 22V10Z' fill='%23f2f0e9' stroke='%23111' stroke-width='2.4' stroke-linejoin='round'/%3E%3Cpath d='M4 10l12 7 12-7M16 17v12' fill='none' stroke='%23111' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+</head>
+<body>
+<div id="root"></div>
+<script type="module" src="/src/main.jsx"></script>
+</body>
 </html>

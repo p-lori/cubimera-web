@@ -1,160 +1,51 @@
-@import "tailwindcss";
+/* Tailwind without its preflight reset: the page is built on the browser's default element styles */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
 
-@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant tab (@media (max-width: 960px));
+@custom-variant desk (@media (min-width: 961px));
+@custom-variant narrow (@media (max-width: 760px));
+@custom-variant phone (@media (max-width: 520px));
 
 @theme {
-  --font-sans: "Space Grotesk", system-ui, -apple-system, sans-serif;
-  --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-
-  --color-paper: #fafaf7;
-  --color-ink: #1a1917;
-  --color-muted: #5c5a54;
-  --color-line: rgba(26, 25, 23, 0.14);
-  --color-accent: #0e7490;
-  --color-accent-ink: #0b5f76;
-
-  /* sötét mód: tiszta fekete háttér */
-  --color-night: #000000;
-  --color-bone: #f5f4f0;
-  --color-ash: #a39e93;
-  --color-glow: #22d3ee;
+  --color-paper: #f2f0e9;
+  --color-paper-2: #e9e6dc;
+  --color-ink: #111111;
+  --color-ink-2: #3c3b37;
+  --color-muted: #5f5c53;
+  --color-grid: rgba(17, 17, 17, 0.07);
+  --color-grid-strong: rgba(17, 17, 17, 0.13);
+  --color-blue: #0a6cff;
+  --color-orange: #c23d0c;
+  --color-green: #0f7a40;
+  --color-card: #fbfaf6;
+  --color-bp: #0b3d91;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-sans: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-serif: "Newsreader", Georgia, serif;
+  --animate-pen: pen 1.3s cubic-bezier(.6, .1, .3, 1) forwards;
+  @keyframes pen { to { stroke-dashoffset: 0; } }
 }
 
-.dark body {
-  background: #000;
-  color: var(--color-bone);
-}
-
-.dark .blueprint {
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-}
-
-.dark :focus-visible {
-  outline-color: var(--color-glow);
-}
-
-.dark input[type="range"] {
-  background: rgba(255, 255, 255, 0.18);
-}
-
-/* Körkörös témaátmenet a kattintás pontjából (View Transitions API).
-   Ahol nem támogatott, a váltás sima és azonnali. */
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  background: var(--color-paper);
-  color: var(--color-ink);
-  font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-}
-
-::selection {
-  background: #0e7490;
-  color: #fff;
-}
-
-:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 3px;
-  border-radius: 4px;
-}
-
-/* Belépés görgetésre: 200 ms, egyszer. Csak funkcionális mozgás van. */
-.reveal {
-  opacity: 0;
-  translate: 0 14px;
-  transition:
-    opacity 0.2s ease-out,
-    translate 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.reveal.is-in {
-  opacity: 1;
-  translate: 0 0;
-}
-
-/* Mérőrács-motívum a hero mögött: vékony vonalak, semmi glow */
-.blueprint {
-  background-image:
-    linear-gradient(rgba(26, 25, 23, 0.055) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(26, 25, 23, 0.055) 1px, transparent 1px);
-  background-size: 44px 44px;
-  mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
-}
-
-/* Csúszkák: vékony sáv, akcent pötty */
-input[type="range"] {
-  -webkit-appearance: none;
-  appearance: none;
-  height: 2px;
-  border-radius: 999px;
-  background: rgba(26, 25, 23, 0.2);
-  outline-offset: 6px;
-}
-input[type="range"]::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 20px;
-  height: 20px;
-  border-radius: 999px;
-  background: var(--color-paper);
-  border: 2px solid var(--color-accent);
-  cursor: pointer;
-}
-input[type="range"]::-moz-range-thumb {
-  width: 16px;
-  height: 16px;
-  border-radius: 999px;
-  background: var(--color-paper);
-  border: 2px solid var(--color-accent);
-  cursor: pointer;
-}
-
-/* GYIK: natív details, plusz/mínusz jel */
-details.faq {
-  border-top: 1px solid var(--color-line);
-}
-details.faq:last-child {
-  border-bottom: 1px solid var(--color-line);
-}
-details.faq summary {
-  list-style: none;
-  cursor: pointer;
-}
-details.faq summary::-webkit-details-marker {
-  display: none;
-}
-details.faq summary .faq-icon {
-  transition: transform 0.2s ease-out;
-}
-details.faq[open] summary .faq-icon {
-  transform: rotate(45deg);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+@layer base {
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    background-color: var(--color-paper);
+    background-image:
+      linear-gradient(var(--color-grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
+    background-size: 24px 24px;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 18px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
   }
-  .reveal {
-    transition: none;
-    opacity: 1;
-    translate: none;
-  }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
+  @media (max-width: 520px) { body { font-size: 17px; } }
+  a { color: inherit; }
 }
